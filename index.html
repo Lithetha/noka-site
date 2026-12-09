@@ -63,16 +63,17 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 </div></nav>
 
 <style>
-.hero{position:relative;height:100svh;min-height:720px;max-height:1000px;overflow:hidden;padding:0 max(5vw,16px)}
+.hero{position:relative;height:auto;min-height:max(720px,100svh);overflow:hidden;padding:0 max(5vw,16px)}
 .stage{position:absolute;inset:0;z-index:0}
 #grid{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#globe{position:absolute;inset:0;width:100%;height:100%}
+#globe,#flow{position:absolute;inset:0;width:100%;height:100%}
+.core{transition:opacity .7s}.core.hide{opacity:0}
 #globe2{-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
 .hgrid>.stage{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
 .core{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:1;pointer-events:none;animation:fade 1.6s .5s both}
 .core .mono{color:#e9e3d6;letter-spacing:.08em}
 .core strong{display:block;margin-top:10px;font:200 italic clamp(44px,5.2vw,96px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--amb);text-shadow:0 0 40px rgba(245,165,36,.35)}
-.hgrid{position:static;height:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-rows:auto 1fr auto;padding:112px 0 56px;pointer-events:none}
+.hgrid{position:static;min-height:max(720px,100svh);max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);grid-template-rows:auto 1fr auto;padding:112px 0 56px;pointer-events:none}
 .hgrid>*{pointer-events:auto;position:relative;z-index:2}
 .hgrid>.stage{position:absolute;z-index:0;pointer-events:none}
 .hero h1{grid-column:1;grid-row:1;font-size:clamp(56px,7.2vw,116px);line-height:.94;letter-spacing:-.045em}
@@ -80,15 +81,62 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 .hero h1 em{display:block;font-weight:200}
 .side{grid-column:2;grid-row:3;align-self:end}
 .side .lead{font-size:17px;margin:0 0 22px;color:#d6d0c4}
-.scan{display:grid;border:1px solid #4a4741;background:rgba(8,8,7,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.scan{display:grid;grid-template-columns:minmax(0,1fr) auto;border:1px solid #4a4741;background:rgba(8,8,7,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .scan:focus-within{border-color:var(--amb);box-shadow:0 0 0 4px rgba(245,165,36,.15),0 0 40px rgba(245,165,36,.12)}
-.scan input{min-height:60px;padding:0 18px;font:400 17px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:0;outline:0;border-bottom:1px solid #2c2a26}
+.scan input{min-height:60px;padding:0 18px;font:400 17px "Inter Tight",sans-serif;color:var(--ink);background:transparent;border:0;outline:0;border-right:1px solid #2c2a26;min-width:0}
 .scan input::placeholder{color:#7a756c}
-.scan .btn{min-height:58px;border:0;justify-content:space-between}
+.scan .btn{min-height:60px;border:0;padding:0 22px;justify-content:center}
+.sr{position:absolute;left:-9999px}
+#runName{overflow-wrap:anywhere}
+.prep{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 55%,rgba(245,120,30,.12),transparent 70%),#070605;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.prep.on{opacity:1;visibility:visible;transition:opacity .5s}
+.prep .box{display:grid;justify-items:center;text-align:center;padding:24px}
+.prep .orb{position:relative;width:140px;height:140px;display:grid;place-items:center}
+.prep .orb svg.mark{width:64px;height:64px;filter:drop-shadow(0 0 22px rgba(245,165,36,.45))}
+.prep .mark rect{fill:#f5a524;transform-origin:32px 32px;animation:sq 2.4s cubic-bezier(.22,1,.36,1) infinite}
+.prep .mark path{fill:none;stroke:#0b0a08;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:nd 2.4s cubic-bezier(.65,0,.35,1) infinite}
+.prep .mark circle{fill:#0b0a08;transform-origin:44px 18px;animation:dt 2.4s ease infinite}
+@keyframes sq{0%{transform:scale(.6) rotate(-8deg);opacity:0}18%{transform:none;opacity:1}88%{transform:none;opacity:1}100%{transform:scale(.9);opacity:0}}
+@keyframes nd{0%,18%{stroke-dashoffset:80}55%,88%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes dt{0%,55%{transform:scale(0)}65%{transform:scale(1.4)}72%,88%{transform:scale(1)}100%{transform:scale(1);opacity:0}}
+.prep .ring{position:absolute;inset:0;animation:spin 7s linear infinite}
+.prep .ring i{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:#3a352d;transform:rotate(calc(var(--k)*51.43deg)) translateY(-66px);transition:background .3s,box-shadow .3s}
+.prep .ring i.lit{background:#ffc66a;box-shadow:0 0 12px #f5a524}
+@keyframes spin{to{transform:rotate(360deg)}}
+.prep h2{margin:30px 0 6px;font:600 clamp(22px,3vw,28px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.prep .for{margin:0;max-width:min(560px,86vw);color:#d6d0c4;font-size:17px;overflow-wrap:anywhere}
+.prep .pst{min-height:22px;margin:22px 0 14px;color:#a79f90;font-size:13px}
+.prep .pst b{color:var(--amb);font-weight:500}
+.prep .bar{width:min(260px,70vw);height:2px;background:#24211d;overflow:hidden}
+.prep .bar u{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c46a12,#ffc66a);transform:scaleX(0);transform-origin:left;text-decoration:none}
+.prep.on .bar u{transition:transform var(--d,4s) linear;transform:scaleX(1)}
+.prep.wait .bar u{transition:none;transform:none;width:40%;animation:slide 1.3s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+.hgrid>.nw-modal,.nw-modal{position:fixed;inset:0;margin:auto;height:fit-content;z-index:100;width:min(520px,calc(100vw - 32px));max-height:calc(100svh - 32px);padding:0;border:1px solid rgba(245,165,36,.28);background:linear-gradient(180deg,#15120e,#0b0a08);color:var(--ink);box-shadow:0 40px 120px -20px rgba(0,0,0,.9),0 0 60px -10px rgba(245,165,36,.18)}
+.nw-modal::backdrop{background:rgba(5,5,5,.55);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.nw-modal[open]{animation:pop .45s cubic-bezier(.22,1,.36,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.nw-modal form{position:relative;display:grid;padding:34px 34px 26px}
+.nw-modal .x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;background:none;color:#a79f90;font-size:28px;line-height:1;cursor:pointer}
+.nw-modal .x:hover{color:var(--ink)}
+.nw-modal .kicker{color:var(--amb);letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.nw-modal h2{margin:10px 0 6px;font:600 clamp(26px,4vw,32px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.nw-modal .sub{margin:0 0 22px;color:#a79f90;font-size:15.5px}
+.nw-modal label{margin:14px 0 8px;font-size:14px;color:#cfc8bb}
+.nw-modal input,.nw-modal textarea{width:100%;padding:14px 16px;font:400 16px "Inter Tight",sans-serif;color:var(--ink);background:#0a0908;border:1px solid #3a3731;outline:0;resize:vertical}
+.nw-modal input:focus,.nw-modal textarea:focus{border-color:var(--amb);box-shadow:0 0 0 4px rgba(245,165,36,.14)}
+.nw-modal input::placeholder,.nw-modal textarea::placeholder{color:#6f6a61}
+.nw-modal .err{min-height:0;margin:10px 0 0;color:var(--emb);font-size:14.5px}.nw-modal .err:empty{display:none}
+.nw-modal .wide{margin-top:22px;justify-content:center;min-height:56px}
+.nw-modal .foot{margin:14px 0 0;text-align:center;color:#7d776c;font-size:11.5px}
+.swap{display:block;margin:12px 0 0;padding:6px 0;background:none;border:0;font:400 14.5px/1.5 "Inter Tight",sans-serif;color:#9a9488;cursor:pointer;text-align:left}
+.swap u{color:#e9e3d6;text-decoration:underline;text-decoration-color:rgba(245,165,36,.6);text-underline-offset:4px;transition:color .2s}
+.swap:hover u,.swap:focus-visible u{color:var(--amb)}
 .trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px}
 .trust span{display:flex;align-items:center;gap:8px}
 .trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--amb)}
-#scanErr{color:var(--emb);min-height:20px;margin-top:8px;font-size:15px}
+#scanErr{color:var(--emb);margin:8px 0 0;font-size:15px}#scanErr:empty{display:none}
+.ts{margin-top:10px}.ts:empty{display:none}
 .strip{grid-column:1;grid-row:3;align-self:end;display:flex;gap:28px;flex-wrap:wrap}
 .strip b{display:block;font:300 34px/1 "Inter Tight",sans-serif;color:var(--ink);letter-spacing:-.03em}
 .rise{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
@@ -100,18 +148,37 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 <header class="hero" id="top">
   <div class="hgrid">
     <h1 class="rise"><b>Find. </b><em>Fix. </em><em>Grow.</em></h1>
-    <div class="stage" aria-hidden="true"><canvas id="globe"></canvas><div class="core"><span class="mono">NOKA agent platform</span><strong>Growth Scan</strong></div></div>
+    <div class="stage" aria-hidden="true"><canvas id="flow"></canvas><canvas id="globe"></canvas><div class="core"><span class="mono">NOKA agent platform</span><strong>Growth Scan</strong></div></div>
     <div class="side">
       <p class="lead rise d1">Seven AI agents check how your business shows up on Google, your website, Facebook and ads, and show you where customers slip away to competitors.</p>
       <form class="scan rise d2" id="scan" novalidate>
-        <label for="biz" style="position:absolute;left:-9999px">Business name or website</label>
-        <input id="biz" autocomplete="organization" placeholder="Your business name or website">
-        <button class="btn solid" type="submit">Scan my business</button>
+        <label for="biz" class="sr">Your business website</label>
+        <input id="biz" class="w" autocomplete="url" inputmode="url" placeholder="yourbusiness.co.za">
+        <button class="btn solid" type="submit" aria-label="Scan my business">Scan</button>
       </form>
+      <button type="button" class="swap rise d2" id="swap" aria-haspopup="dialog">No website? <u>Click here to tell us about your business</u></button>
       <p id="scanErr" role="alert"></p>
-      <div class="trust mono rise d3"><span>One thing to type</span><span>Free</span><span>Report on WhatsApp</span></div>
+      <div id="ts" class="ts"></div>
+      <div class="trust mono rise d3"><span>Free</span><span>No sign-up</span><span>Report on this page</span></div>
     </div>
-    <div class="strip mono rise d3"><div><b>7</b>specialist agents</div><div><b>4</b>languages for ads</div><div><b>1</b>box to type</div></div>
+<dialog class="nw-modal" id="nw" aria-labelledby="nwT">
+  <form id="nwForm" novalidate>
+    <button type="button" class="x" id="nwX" aria-label="Close">&times;</button>
+    <span class="mono kicker">No website needed</span>
+    <h2 id="nwT">Tell us about your business</h2>
+    <p class="sub">Our agents will find you on Google Maps and Facebook from your answers.</p>
+    <label for="nwName">Business name</label>
+    <input id="nwName" autocomplete="organization" placeholder="e.g. Alan&rsquo;s Car Repairs">
+    <label for="nwWhat">What do you do?</label>
+    <textarea id="nwWhat" rows="2" placeholder="e.g. Car services, brakes and gearbox repairs"></textarea>
+    <label for="nwTown">Town or area</label>
+    <input id="nwTown" autocomplete="address-level2" placeholder="e.g. Kariega">
+    <p class="err" id="nwErr" role="alert"></p>
+    <button class="btn solid wide" type="submit">Scan my business</button>
+    <p class="mono foot">Free &middot; No sign-up &middot; Report on WhatsApp</p>
+  </form>
+</dialog>
+    <div class="strip mono rise d3"><div><b>7</b>specialist agents</div><div><b>1</b>box to type</div></div>
   </div>
 </header>
 
@@ -143,6 +210,78 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
     <header><span class="mono">noka / growth-scan</span><span class="mono" id="runState">assigning</span></header>
     <div id="tasks"></div>
   </div>
+</div></section>
+
+<style>
+#scanReport{border-top:1px solid var(--line);background:linear-gradient(180deg,#0a0907,var(--bg) 420px)}
+.srp{display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start}
+.rp-side{position:sticky;top:96px;display:grid;gap:22px}
+.rp-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.rp-steps li{display:flex;gap:12px;align-items:center;font-size:15px;color:#6f6a60;transition:color .3s}
+.rp-steps li i{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid #3a3833;display:grid;place-items:center;transition:background .3s,border-color .3s}
+.rp-steps li.go{color:var(--ink)}.rp-steps li.go i{border-color:var(--amb);box-shadow:0 0 12px rgba(245,165,36,.5)}
+.rp-steps li.done{color:#d6d0c4}.rp-steps li.done i{background:var(--ok);border-color:var(--ok)}
+.rp-steps li.done i::after{content:"";width:5px;height:9px;border:solid #0b0b0b;border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.rp-main{display:grid;gap:22px}
+.rp-blk{border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3vw,32px);opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.22,1,.36,1)}
+.rp-blk.in{opacity:1;transform:none}
+.rp-head{border:0;background:none;padding:0}
+.rp-head h2{margin-top:12px;overflow-wrap:anywhere}
+.rp-src{margin-top:12px;overflow-wrap:anywhere}.rp-src a{color:#c9c3b7}
+.srp h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin:8px 0 16px}
+.rp-ov{font-size:clamp(17px,1.5vw,19px);line-height:1.6;color:#e2ddd2;font-weight:300;max-width:68ch}
+.rp-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.rp-facts div{background:var(--panel);padding:14px 16px}.rp-facts b{display:block;font-weight:500;margin-top:4px;overflow-wrap:anywhere}
+.rp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.rp-chips span{border:1px solid #3a3833;padding:6px 12px;font-size:14px;color:#d6d0c4}
+.rp-nf{color:#6f6a60;font-style:italic;font-weight:400}
+.rp-glance{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.rp-ring{position:relative;width:150px;height:150px}
+.rp-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.rp-ring circle{fill:none;stroke-width:10}
+.rp-ring .bg{stroke:#24211d}.rp-ring .fg{stroke:var(--amb);stroke-linecap:round;transition:stroke-dashoffset 1.4s cubic-bezier(.22,1,.36,1)}
+.rp-ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.rp-ring strong{font-size:38px;line-height:1;letter-spacing:-.03em}.rp-ring small{font:500 11px "JetBrains Mono",monospace;color:var(--mist);margin-top:6px}
+.rp-bars{display:grid;gap:16px}
+.rp-bar{display:grid;gap:7px}.rp-bar>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.rp-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;height:10px}
+.rp-seg i{background:#24211d;transition:background .4s}
+.rp-seg i.ok{background:var(--ok)}.rp-seg i.red{background:#e5484d}.rp-seg i.amb{background:var(--amb)}
+.rp-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rp-link{display:flex;gap:12px;align-items:center;border:1px solid var(--line);padding:14px;min-height:64px;text-decoration:none;color:var(--ink)}
+.rp-link svg{flex:none;width:20px;height:20px}
+.rp-link b{display:block;font-weight:500}.rp-link span{display:block;font-size:13px;color:var(--mist);overflow-wrap:anywhere}
+.rp-link.ok svg{color:var(--ok)}.rp-link.no{border-color:rgba(229,72,77,.35);background:rgba(229,72,77,.05)}.rp-link.no svg{color:#e5484d}
+a.rp-link:hover{border-color:var(--amb)}
+.rp-zones{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.rp-zone{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:16px;border-left:3px solid #e5484d;background:rgba(229,72,77,.07)}
+.rp-zone.amb{border-left-color:var(--amb);background:rgba(245,165,36,.06)}
+.rp-zone em{font:500 11px/1.8 "JetBrains Mono",monospace;font-style:normal;color:#ff8b8e;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+.rp-zone.amb em{color:var(--amb)}
+.rp-ok{padding:16px;border-left:3px solid var(--ok);background:rgba(127,208,139,.06)}
+.rp-fix{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;gap:12px}
+.rp-fix li{counter-increment:f;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.rp-fix li::before{content:counter(f,decimal-leading-zero);font:500 13px/1.9 "JetBrains Mono",monospace;color:var(--amb)}
+.rp-fix small{display:block;color:var(--mist);font-size:14px;margin-top:2px}
+.rp-exp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.rp-exp div{background:var(--panel);padding:18px}.rp-exp b{display:block;margin:8px 0 6px}.rp-exp p{color:#bdb7ab;font-size:15px}
+.rp-cta{border-color:rgba(245,165,36,.45);background:radial-gradient(80% 120% at 0% 0%,rgba(245,165,36,.12),transparent 60%),var(--panel)}
+.rp-cta .next{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn.ghost{min-height:44px;font-size:15px;padding:0 16px}.btn.ghost::after{content:none}
+.rp-note{font-size:14px;color:var(--mist);max-width:70ch}
+.rp-err .lead{margin-top:10px}
+@media(max-width:980px){.srp{grid-template-columns:minmax(0,1fr);gap:28px}.rp-side{position:static}.rp-steps{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:18px;padding-bottom:4px}.rp-steps li{font-size:13px;white-space:nowrap}}
+@media(max-width:720px){.rp-links{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-exp{grid-template-columns:minmax(0,1fr)}.rp-glance{grid-template-columns:minmax(0,1fr);justify-items:center}.rp-bars{width:100%}}
+@media(max-width:720px){.rp-steps{display:none}.rp-zone{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:420px){.rp-facts{grid-template-columns:minmax(0,1fr)}.rp-link{padding:12px;gap:10px}}
+@media(max-width:340px){.rp-links{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="scanReport" hidden aria-live="polite"><div class="wrap srp">
+  <aside class="rp-side">
+    <p class="mono">noka / growth-scan</p>
+    <ol class="rp-steps" id="rpSteps"></ol>
+  </aside>
+  <div class="rp-main" id="rpMain"></div>
 </div></section>
 
 <style>
@@ -244,7 +383,7 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 .tier.hot{background:linear-gradient(170deg,rgba(245,165,36,.18),rgba(255,106,43,.04) 60%,transparent)}
 .pr{font:300 clamp(40px,4.4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
 .pr small{font:500 13px "JetBrains Mono",monospace;color:var(--mist);letter-spacing:0}
-.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1;color:#c9c3b7;font-weight:300}
+.tier ul{margin:0;padding:0;list-style:none;display:grid;gap:10px;flex:1;align-content:start;color:#c9c3b7;font-weight:300}
 .tier li{padding-left:22px;position:relative}
 .tier li::before{content:"";position:absolute;left:0;top:11px;width:10px;height:1px;background:var(--amb)}
 .tier h3{font-size:24px;font-weight:500}
@@ -253,13 +392,13 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 </style>
 <section class="band" id="pricing"><div class="wrap">
   <p class="mono">Pricing</p>
-  <h2 style="margin-top:14px">Start free. <em>Pay for what brings customers.</em></h2>
+  <h2 style="margin-top:14px">Start free. <em>Stay because it works.</em></h2>
   <div class="tiers">
-    <div class="tier"><h3>Growth Scan</h3><div class="pr">Free</div><ul><li>Your growth score</li><li>Top 3 leaks, ranked</li><li>A first plan you can follow yourself</li></ul><a class="btn" href="#top">Scan my business</a></div>
-    <div class="tier hot"><h3>Fix-up</h3><div class="pr">R1 500 <small>once-off</small></div><ul><li>Full Growth Report with competitors</li><li>Google profile fixed: photos, hours, services</li><li>Review requests sent on WhatsApp</li><li>Tap-to-WhatsApp button on your site or page</li></ul><a class="btn solid" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%27m%20interested%20in%20the%20Fix-up%20package.">Ask about Fix-up</a></div>
-    <div class="tier"><h3>Growth</h3><div class="pr">R2 500 <small>/ month</small></div><ul><li>Click-to-WhatsApp ads in English, isiXhosa, isiZulu or Afrikaans</li><li>Weekly Facebook and Instagram posts</li><li>Monthly report: enquiries and cost per enquiry</li><li>Month to month. Stop anytime.</li></ul><a class="btn" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%27m%20interested%20in%20the%20Growth%20plan.">Ask about Growth</a></div>
+    <div class="tier"><h3>Growth Scan</h3><div class="pr">Free</div><ul><li>What your website tells a stranger</li><li>Where customers can and can't find you</li><li>Your red zones, ranked</li><li>On this page in under a minute</li></ul><a class="btn" href="#top">Scan my business</a></div>
+    <div class="tier hot"><p class="mono" style="color:var(--amb)">5 founding spots · Nelson Mandela Bay</p><h3>The 30-Day Seen &amp; Chosen Pilot</h3><div class="pr">Free <small>for 30 days</small></div><ul><li>Google profile complete in 48 hours</li><li>Review system running in 7 days</li><li>Instant replies on WhatsApp, so no enquiry goes cold</li><li>You vs your top 3 competitors</li><li>Weekly scoreboard on WhatsApp</li></ul><p class="mono">R4&nbsp;500 of work. Your part: 15 minutes, and our review request sent to 10 of your customers.</p><a class="btn solid" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%27d%20like%20one%20of%20the%205%20founding%20spots%20in%20the%2030-Day%20Seen%20%26%20Chosen%20Pilot.%20My%20business%20is%3A%20" target="_blank" rel="noopener">Claim a founding spot</a></div>
+    <div class="tier"><h3>After 30 days</h3><div class="pr">R2&nbsp;500 <small>/ month</small></div><ul><li>Founding price, locked for as long as you stay</li><li>Everything in the pilot, every month</li><li>If your Google calls and direction requests aren't up on the month before, month 2 is free</li><li>No contract. Or walk away and keep everything we set up.</li></ul><a class="btn" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%20have%20a%20question%20about%20the%20founding%20price%20after%20the%20pilot." target="_blank" rel="noopener">Ask a question</a></div>
   </div>
-  <p class="fine mono">Ad spend is paid by you directly to Meta or Google, separate from our fee, so you always see exactly what was spent.</p>
+  <p class="fine mono">What the R4&nbsp;500 covers, priced as we would charge it separately: Google profile set-up R1&nbsp;200 · review system R800 · WhatsApp replies set-up R500 · competitor report R1&nbsp;000 · four weekly scoreboards R1&nbsp;000. WhatsApp enquiry ads are an optional add-on later; ad money is paid by you straight to Meta, separate from our fee.</p>
 </div></section>
 
 <style>
@@ -286,11 +425,12 @@ details p{color:#aaa497;margin-top:12px;font-weight:300;max-width:60ch}
 <section class="band" id="faq"><div class="wrap">
   <div><p class="mono">FAQ</p><h2 style="margin-top:14px">Questions <em>owners ask.</em></h2></div>
   <div>
-    <details open><summary>Is the scan really free?</summary><p>Yes. No card and no sign-up. Type your business, send it on WhatsApp, and your report comes back in the same chat.</p></details>
+    <details open><summary>Is the scan really free?</summary><p>Yes. No card and no sign-up. Type your website and your report appears right here on the page.</p></details>
+    <details><summary>What's the catch with the free pilot?</summary><p>There isn't one. We're picking 5 founding businesses to prove our results. Give us 15 minutes and send our review request to 10 of your customers. After 30 days, keep the founding price of R2 500 a month, or walk away and keep everything we set up.</p></details>
     <details><summary>Do I need a website?</summary><p>No. Many customers find businesses on Google Maps, Facebook and WhatsApp. If a website would help you, the report says so. If not, we won't push one.</p></details>
-    <details><summary>Do you guarantee more customers?</summary><p>No honest company can. What we promise: we count enquiries and cost per enquiry every month, and if something isn't working we change it or stop.</p></details>
+    <details><summary>Do you guarantee more customers?</summary><p>We don't promise numbers we can't control. What we do promise: if your Google calls and direction requests aren't higher than the month before we started, month 2 is free. And every week you see the numbers yourself.</p></details>
     <details><summary>Is it all done by AI?</summary><p>The agents do the checking and the first draft. A NOKA strategist reviews every report and every ad before it reaches you.</p></details>
-    <details><summary>Can ads be in isiXhosa?</summary><p>Yes. English, isiXhosa, isiZulu and Afrikaans, and a fluent speaker checks every non-English ad before it runs.</p></details>
+    
     <details><summary>What happens to my information?</summary><p>We only use what's public about your business and what you send us. We follow POPIA and never sell your details.</p></details>
   </div>
 </div></section>
@@ -326,12 +466,12 @@ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let boost=0;
 // ---- particle globe with aurora (3D) ----
 const pointer={x:0,y:0};addEventListener('pointermove',ev=>{pointer.x=ev.clientX/innerWidth-.5;pointer.y=ev.clientY/innerHeight-.5},{passive:true});
-const globe=(cv,o)=>{const cx=cv.getContext('2d');let W=0,H=0,pts=[],flames=[],vis=true,a=Math.random()*6,last=0,tx=.3,ty=0;
+const globe=(cv,o)=>{const cx=cv.getContext('2d');let W=0,H=0,pts=[],flames=[],vis=true,a=Math.random()*6,last=0,tx=.3,ty=0,spin=1,spinT=1,S=null;
   const make=n=>{pts=[];for(let i=0;i<n;i++){const u=Math.random()*2-1,t=Math.random()*6.2832,r=Math.sqrt(1-u*u),j=1+(Math.random()-.5)*.05;pts.push([Math.cos(t)*r*j,u*j,Math.sin(t)*r*j,Math.random()])}
     flames=[];for(let i=0;i<26;i++)flames.push({x:(Math.random()-.5)*2.2,w:.07+Math.random()*.16,h:1.3+Math.random()*1.6,s:.4+Math.random()*.9,p:Math.random()*6,c:Math.random()})};
   const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);make(W<600?2600:5200)};
-  const draw=t=>{const dt=Math.min(50,t-last||16);last=t;a+=dt*(0.00011+(o.hero?boost:0)*0.0012);if(o.hero)boost*=.985;
-    tx+=((.3+pointer.y*.5)-tx)*.03;ty+=(pointer.x*.6-ty)*.03;
+  const draw=t=>{const dt=Math.min(50,t-last||16);last=t;spin+=(spinT-spin)*(S?.05:.02);a+=dt*(0.00011+(o.hero?boost:0)*0.0012)*spin;if(o.hero)boost*=.985;
+    if(!S){tx+=((.3+pointer.y*.5)-tx)*.03;ty+=(pointer.x*.6-ty)*.03}
     cx.clearRect(0,0,W,H);const Rr=Math.min(W*o.rw,H*o.rh),ox=W*(W<980?.5:(o.x||.5)),oy=H*o.y,F=3.4;
     // aurora from underneath
     cx.globalCompositeOperation='lighter';
@@ -345,13 +485,72 @@ const globe=(cv,o)=>{const cx=cv.getContext('2d');let W=0,H=0,pts=[],flames=[],v
     for(const p of pts){let x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,y=p[1]*ct-z*st;z=p[1]*st+z*ct;const k=F/(F-z),d=(z+1)/2,under=Math.max(0,y)*.6;
       cx.globalAlpha=Math.min(.95,.06+d*d*.75+under*d*.5);cx.fillStyle=under>.3&&d>.4?'#ff9a3c':d>.6?'#ffd27a':'#d98a24';
       const sz=(.5+d*.9)*k;cx.fillRect(ox+x*Rr*k,oy+y*Rr*k,sz,sz)}
+    cx.globalCompositeOperation='source-over';cx.globalAlpha=1;
+    if(o.hero&&(lit.length||S))fx(t,{ox,oy,Rr,F,ca,sa,ct,st});else if(o.hero)cur={ox,oy,Rr,F,ca,sa,ct,st}};
+  // ---- typing lights searches on the globe; scanning sends them to the business ----
+  let lit=[],cur=null;
+  const proj=(p,c)=>{let x=p[0]*c.ca-p[2]*c.sa,z=p[0]*c.sa+p[2]*c.ca,y=p[1]*c.ct-z*c.st;z=p[1]*c.st+z*c.ct;const k=c.F/(c.F-z);return [c.ox+x*c.Rr*k,c.oy+y*c.Rr*k,z]};
+  const ease=v=>1-Math.pow(1-Math.min(1,Math.max(0,v)),3);
+  const pinAt=c=>[c.ox+c.Rr*.36,c.oy+c.Rr*.3];
+  const pick=(minZ)=>{if(!cur)return null;const pin=pinAt(cur);for(let k=0;k<500;k++){const p=pts[Math.random()*pts.length|0],q=proj(p,cur);if(q[2]<minZ)continue;
+    if(Math.hypot(q[0]-pin[0],q[1]-pin[1])<cur.Rr*.42)continue;if(lit.some(l=>!l.off&&(r=>Math.hypot(q[0]-r[0],q[1]-r[1])<cur.Rr*.3)(proj(l.p,cur))))continue;return p}return null};
+  const on=()=>lit.filter(l=>!l.off);
+  const fx=(t,c)=>{cur=c;const now=t;lit=lit.filter(l=>!l.off||now-l.off<600);
+    if(S&&!S.arcs&&now>=S.t0){on().forEach(l=>{if(proj(l.p,c)[2]<.2)l.off=now});while(on().length<7){const p=pick(.35);if(!p)break;lit.push({p,t:now-300})}S.arcs=on().slice(0,7)}
+    const el=S?(now-S.t0)/1000:-1,[px,py]=pinAt(c);let arrived=0;cx.globalCompositeOperation='lighter';
+    for(const l of lit){const q=proj(l.p,c);if(q[2]<-.2)continue;const vis2=Math.min(1,(now-l.t)/450)*(l.off?Math.max(0,1-(now-l.off)/600):1)*(.3+.7*Math.min(1,(q[2]+.2)/.6));if(vis2<=0)continue;
+      const rr=(((now-l.t)/1000)%1.6)/1.6;cx.strokeStyle=`rgba(255,200,110,${.7*(1-rr)*vis2})`;cx.lineWidth=1;cx.beginPath();cx.arc(q[0],q[1],3+rr*16,0,6.2832);cx.stroke();
+      const g=cx.createRadialGradient(q[0],q[1],0,q[0],q[1],14);g.addColorStop(0,`rgba(255,236,190,${.95*vis2})`);g.addColorStop(.25,`rgba(255,180,70,${.55*vis2})`);g.addColorStop(1,'rgba(255,140,40,0)');cx.fillStyle=g;cx.beginPath();cx.arc(q[0],q[1],14,0,6.2832);cx.fill()}
+    if(S&&S.arcs)S.arcs.forEach((l,i)=>{const q=proj(l.p,c),st0=.15+i*.16,pr=ease((el-st0)/.9);if(pr<=0)return;if(pr>=1)arrived++;
+      const mx=(q[0]+px)/2,my=(q[1]+py)/2;let vx=mx-c.ox,vy=my-c.oy;const vl=Math.hypot(vx,vy)||1,c1=mx+vx/vl*c.Rr*.42,c2=my+vy/vl*c.Rr*.42;
+      const at=u=>{const m=1-u;return [m*m*q[0]+2*m*u*c1+u*u*px,m*m*q[1]+2*m*u*c2+u*u*py]};
+      cx.strokeStyle=`rgba(255,190,90,${pr>=1?.38:.75})`;cx.lineWidth=1.3;cx.beginPath();cx.moveTo(q[0],q[1]);for(let u=.04;u<=pr+.001;u+=.04){const a2=at(Math.min(u,pr));cx.lineTo(a2[0],a2[1])}cx.stroke();
+      const hu=pr<1?pr:((el*.55+i*.13)%1),h=at(hu),hg=cx.createRadialGradient(h[0],h[1],0,h[0],h[1],7);hg.addColorStop(0,'rgba(255,245,220,1)');hg.addColorStop(1,'rgba(255,170,60,0)');cx.fillStyle=hg;cx.beginPath();cx.arc(h[0],h[1],7,0,6.2832);cx.fill()});
+    if(S&&el>0){const o2=ease(el/.6),pulse=1+.18*Math.sin(el*4),glow=18+arrived*4;
+      const g=cx.createRadialGradient(px,py,0,px,py,glow*pulse);g.addColorStop(0,`rgba(255,240,205,${.95*o2})`);g.addColorStop(.3,`rgba(255,170,60,${.6*o2})`);g.addColorStop(1,'rgba(255,120,30,0)');cx.fillStyle=g;cx.beginPath();cx.arc(px,py,glow*pulse,0,6.2832);cx.fill();
+      cx.globalCompositeOperation='source-over';cx.globalAlpha=o2;cx.fillStyle='#fff6e2';cx.beginPath();cx.arc(px,py,4.5,0,6.2832);cx.fill();
+      const name=S.name.length>30?S.name.slice(0,29)+'\u2026':S.name;cx.font='500 13px "JetBrains Mono",monospace';const tw=cx.measureText(name).width,bw=tw+24,fit=px-16-bw>=8,bx=fit?px-16-bw:Math.max(8,Math.min(W-bw-8,px-bw/2)),by=fit?py-24:py+16;
+      cx.fillStyle='rgba(12,10,8,.82)';cx.fillRect(bx,by,bw,48);cx.strokeStyle='rgba(245,165,36,.55)';cx.lineWidth=1;cx.strokeRect(bx+.5,by+.5,bw-1,47);
+      cx.fillStyle='#f5a524';cx.font='500 10px "JetBrains Mono",monospace';cx.fillText('YOUR BUSINESS',bx+12,by+18);cx.fillStyle='#f3efe6';cx.font='500 13px "JetBrains Mono",monospace';cx.fillText(name,bx+12,by+36)}
     cx.globalCompositeOperation='source-over';cx.globalAlpha=1};
   const loop=t=>{if(vis)draw(t);requestAnimationFrame(loop)};
   new ResizeObserver(()=>{size();draw(performance.now())}).observe(cv);
   new IntersectionObserver(en=>{vis=en[0].isIntersecting}).observe(cv);
-  if(!still)requestAnimationFrame(loop)};
-globe($('#globe'),{rw:.30,rh:.30,x:.46,y:.5,hero:true});
+  if(!still)requestAnimationFrame(loop);
+  return {typing(n){if(S)return;const want=n?Math.min(7,1+Math.floor(n/3)):0,now=performance.now();spinT=n?.3:1;
+      while(on().length<want){const p=pick(.3);if(!p)break;lit.push({p,t:now})}on().slice(want).forEach(l=>l.off=now);if(still)draw(now)},
+    scan(name){S={t0:performance.now()+(still?0:950),name};spinT=0;boost=0;if(still)setTimeout(()=>{draw(performance.now());draw(performance.now())},30)},
+    reset(){S=null;spinT=1;const now=performance.now();lit.forEach(l=>l.off=l.off||now)}}};
+const G=globe($('#globe'),{rw:.30,rh:.30,x:.46,y:.5,hero:true});
 globe($('#globe2'),{rw:.34,rh:.30,y:.42});
+// free-space motion: embers rising from the glow, slow sparks crossing the empty sky
+(()=>{const cv=$('#flow'),cx=cv.getContext('2d');let W=0,H=0,m=[],c=[],last=0,vis=true,nextC=2500;
+  const seed=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+    m=[];const n=W<980?36:84;for(let i=0;i<n;i++)m.push(mk(true))};
+  const mk=init=>({x:Math.random()*W,y:init?Math.random()*H:H+10,s:.8+Math.random()*1.8,v:6+Math.random()*18,w:Math.random()*6.28,a:.3+Math.random()*.5,h:Math.random()<.75,g:Math.random()<.3});
+  const draw=t=>{const dt=Math.min(50,t-last||16)/1000;last=t;cx.clearRect(0,0,W,H);
+    for(const p of m){p.y-=p.v*dt;p.w+=dt*.6;const x=p.x+Math.sin(p.w)*10+pointer.x*-14*p.s,y=p.y+pointer.y*-10*p.s;if(p.y<-10)Object.assign(p,mk(false));
+      const fade=Math.min(1,(H-p.y)/(H*.25))*Math.min(1,p.y/(H*.3)),tw=.65+.35*Math.sin(t*.002+p.w*3);
+      cx.globalAlpha=p.a*fade*tw;if(p.g){const r=p.s*5,gg=cx.createRadialGradient(x,y,0,x,y,r);gg.addColorStop(0,'rgba(255,190,90,.55)');gg.addColorStop(1,'rgba(255,140,40,0)');cx.fillStyle=gg;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill()}cx.fillStyle=p.h?'#ffb24a':'#fff0cf';cx.beginPath();cx.arc(x,y,p.s,0,6.2832);cx.fill()}
+    if((nextC-=dt*1000)<=0){nextC=4200+Math.random()*5000;const y0=H*(.06+Math.random()*.3);c.push({x:W+40,y:y0,vx:-(260+Math.random()*160),vy:60+Math.random()*50,life:0})}
+    c=c.filter(k=>k.life<2.4);for(const k of c){k.life+=dt;k.x+=k.vx*dt;k.y+=k.vy*dt;const L=110,n=Math.hypot(k.vx,k.vy),tx=k.x-k.vx/n*L,ty=k.y-k.vy/n*L,al=Math.sin(Math.min(1,k.life/2.4)*Math.PI)*.55;
+      const g=cx.createLinearGradient(k.x,k.y,tx,ty);g.addColorStop(0,`rgba(255,236,200,${al})`);g.addColorStop(1,'rgba(245,165,36,0)');cx.globalAlpha=1;cx.strokeStyle=g;cx.lineWidth=1.2;cx.beginPath();cx.moveTo(k.x,k.y);cx.lineTo(tx,ty);cx.stroke()}
+    cx.globalAlpha=1};
+  new ResizeObserver(()=>{seed();draw(performance.now())}).observe(cv);new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(cv);
+  const loop=t=>{if(vis)draw(t);requestAnimationFrame(loop)};if(!still)requestAnimationFrame(loop)})();
+const nw=$('#nw'),nwF=['#nwName','#nwWhat','#nwTown'];
+const typedNw=()=>[$('#nwName').value,$('#nwTown').value].join(' ').trim().length;
+$('#biz').addEventListener('input',()=>G.typing($('#biz').value.trim().length));
+nwF.forEach(id=>$(id).addEventListener('input',()=>G.typing(typedNw())));
+$('#swap').addEventListener('click',()=>{nw.showModal();$('#nwName').focus();G.typing(typedNw())});
+$('#nwX').addEventListener('click',()=>nw.close());
+nw.addEventListener('click',e=>{if(e.target===nw)nw.close()});
+nw.addEventListener('close',()=>{if(!window._scanning)G.typing($('#biz').value.trim().length)});
+$('#nwForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#nwName').value.trim();
+  if(n.length<2){$('#nwErr').textContent='Type your business name.';$('#nwName').focus();return}
+  $('#nwErr').textContent='';window._scanning=true;nw.close();
+  runScan([n,$('#nwTown').value.trim()].filter(Boolean).join(', '),false,$('#nwWhat').value.trim())});
+
 // ---- lens grid: the grid bulges and glows around the pointer ----
 {
 const gc=$('#grid'),gx=gc.getContext('2d'),hero=$('.end');let GW=0,GH=0,px=-999,py=-999,tx=-999,ty=-999,live=0,idle=0,gvis=true;
@@ -378,19 +577,169 @@ new ResizeObserver(gsize).observe(gc);
 new IntersectionObserver(en=>{gvis=en[0].isIntersecting}).observe(gc);
 if(!still)requestAnimationFrame(gloop);
 }
+// ---- bot check (Cloudflare Turnstile, invisible unless it needs a tap) ----
+const TS_KEY='0x4AAAAAAGmUiys6SJSfa0CQ',API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/business-overview';
+let tsId=null,tsTok='',tsClick=false,tsWait=[];
+const tsGive=t=>{tsWait.splice(0).forEach(f=>f(t))};
+window.nokaTs=()=>{try{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'business_overview',theme:'dark',appearance:'interaction-only','refresh-expired':'auto',
+  callback:t=>{tsTok=t;tsClick=false;tsGive(t)},'expired-callback':()=>{tsTok=''},'before-interactive-callback':()=>{tsClick=true},'error-callback':()=>{tsTok='';tsGive('')}})}catch(e){tsId=null}};
+const tsToken=ms=>tsTok?Promise.resolve(tsTok):new Promise(r=>{tsWait.push(r);setTimeout(()=>r(''),ms)});
+const tsReset=()=>{tsTok='';try{tsId!==null&&turnstile.reset(tsId)}catch(e){}};
+// ---- the scan call: resolves to {kind:ok|partial|input|error|fallback} ----
+const clean=b=>b.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
+async function overview(site){
+  const token=await tsToken(8000);
+  if(!token)return{kind:'fallback'};
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({website:site,turnstileToken:token}),signal:ctl.signal});
+    let j=null;try{j=await r.json()}catch(e){}
+    if(r.ok&&j&&j.ok&&j.overview)return{kind:'ok',data:j.overview};
+    if(!j||!j.error||['not_configured','unavailable','origin_not_allowed','method_not_allowed'].includes(j.error))return{kind:'fallback'};
+    if(j.error==='insufficient_content'&&j.partial&&typeof j.partial==='object')return{kind:'partial',data:j.partial,msg:j.message};
+    if(j.error==='invalid_website'||j.error==='invalid_request')return{kind:'input',msg:j.message};
+    return{kind:'error',code:j.error,msg:j.message||'Something went wrong on our side.'};
+  }catch(e){return{kind:'fallback'}}
+  finally{clearTimeout(t);tsReset()}
+}
 // ---- one-input scan ----
-const AG=[['Director','Planning the scan for {b}'],['Scout','Finding competitors near {b}'],['Google agent','Checking rating, reviews and Maps position'],['Website agent','Testing speed on a phone and one-tap contact'],['Social agent','Reading Facebook and Instagram activity'],['Ads agent','Looking for ads you and competitors run'],['Fact-checker','Holding every finding to a source']];
-$('#scan').addEventListener('submit',e=>{e.preventDefault();const b=$('#biz').value.trim();
-  if(b.length<2){$('#scanErr').textContent='Type your business name or website to start.';$('#biz').focus();return}
-  $('#scanErr').textContent='';boost=4;
+const AG=[['Director','Planning the scan for {b}'],['Scout','Finding competitors near {b}'],['Google agent','Checking rating, reviews and Maps position'],['Website agent','{web}'],['Social agent','Reading Facebook and Instagram activity'],['Ads agent','Looking for ads you and competitors run'],['Fact-checker','Holding every finding to a source']];
+const WA='https://wa.me/27738138102?text=';
+$('#scan').addEventListener('submit',e=>{e.preventDefault();const b=clean($('#biz').value);
+  if(b.length<4||!/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(b)){$('#scanErr').textContent='Type your website, like yourbusiness.co.za. No website? Use the link below.';$('#biz').focus();return}
+  if(!tsTok&&tsClick){$('#scanErr').textContent='Tick the quick check below the box first, then press Scan.';return}
+  runScan(b,true,'')});
+function prep(b,D,until){return new Promise(done=>{const el=$('#prep'),st=$('#prepSt'),dots=[...el.querySelectorAll('.ring i')];$('#prepFor').textContent=b;
+  dots.forEach(d=>d.classList.remove('lit'));el.classList.remove('wait');el.hidden=false;el.style.setProperty('--d',D+'ms');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  const step=D/AG.length;
+  AG.forEach(([n],i)=>setTimeout(()=>{dots[i].classList.add('lit');st.innerHTML=`<b>${esc(n)}</b> is joining your scan`},i*step));
+  const close=()=>{el.classList.remove('on','wait');setTimeout(()=>{el.hidden=true;done()},still?0:550)};
+  setTimeout(()=>{if(!until)return close();
+    dots.forEach(d=>d.classList.add('lit'));el.classList.add('wait');
+    const say=['Reading your pages','Finding your links and contact details','Fact-checking what we found','Writing your overview'];let k=0;
+    const tick=()=>{st.innerHTML=`<b>${say[Math.min(k,say.length-1)]}</b>`;k++};tick();const iv=setInterval(tick,2200);
+    until.finally(()=>{clearInterval(iv);close()})},D)})}
+function showRun(b,hasSite,what,tScroll,tRows){
+  $('#scanReport').hidden=true;
   $('#runName').textContent=b;
-  $('#runWa').href='https://wa.me/27738138102?text='+encodeURIComponent(`Hi NOKA, please run a free Growth Scan for my business: ${b}`);
-  $('#tasks').innerHTML=AG.map(([n,t])=>`<div class="task"><i></i><b>${n}</b><span>${esc(t.replace('{b}',b))}</span></div>`).join('');
+  $('#runWa').href=WA+encodeURIComponent(`Hi NOKA, please run a free Growth Scan for my business: ${b}`+(what?`. What we do: ${what}`:''));
+  const web=hasSite?'Testing speed on a phone and one-tap contact':'Checking if a simple website would win you more customers';
+  $('#tasks').innerHTML=AG.map(([n,t])=>`<div class="task"><i></i><b>${n}</b><span>${esc(t.replace('{b}',b).replace('{web}',web))}</span></div>`).join('');
   $('#runState').textContent='assigning';
-  const sec=$('#run');sec.hidden=false;sec.scrollIntoView({behavior:still?'auto':'smooth'});
+  const sec=$('#run');sec.hidden=false;
+  setTimeout(()=>sec.scrollIntoView({behavior:'auto'}),tScroll);
   const rows=[...document.querySelectorAll('.task')];
-  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('go');if(i>0)rows[i-1].classList.replace('go','done');if(i===rows.length-1)setTimeout(()=>{r.classList.replace('go','done');$('#runState').textContent='ready to start'},500)},still?0:350+i*420))});
+  rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('go');if(i>0)rows[i-1].classList.replace('go','done');if(i===rows.length-1)setTimeout(()=>{r.classList.replace('go','done');$('#runState').textContent='ready to start'},500)},tRows+i*(still?0:420)))}
+function runScan(b,hasSite,what){window._scanning=true;setTimeout(()=>window._scanning=false,16000);
+  $('#scanErr').textContent='';G.scan(b);if(innerWidth<980)$('.hgrid>.stage').scrollIntoView({behavior:still?'auto':'smooth',block:'center'});$('.core').classList.add('hide');clearTimeout(window._rs);window._rs=setTimeout(()=>{G.reset();$('.core').classList.remove('hide')},16000);
+  const P=still?0:4500,D=still?0:4200;
+  if(!hasSite){if(!still)setTimeout(()=>prep(b,D),P);showRun(b,false,what,still?0:P+600,still?0:P+D+300);return}
+  const job=overview(b);
+  setTimeout(()=>prep(b,D,job).then(()=>job).then(res=>{
+    if(res.kind==='ok'||res.kind==='partial')report(b,res.data,res.kind==='partial'?res.msg:'');
+    else if(res.kind==='input'){clearTimeout(window._rs);G.reset();$('.core').classList.remove('hide');scrollTo({top:0});$('#scanErr').textContent=res.msg||'Check the website address and try again.';$('#biz').focus()}
+    else if(res.kind==='error')failed(b,res);
+    else showRun(b,true,'',0,still?0:300)}),P)}
+// ---- the on-page report ----
+const has=v=>typeof v==='string'&&v.trim()&&v.trim().toLowerCase()!=='not found';
+const safeUrl=u=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
+const waUrl=v=>{if(!has(v))return '';if(/^https?:\/\//i.test(v)||/^wa\.me\//i.test(v))return safeUrl(v);const d=v.replace(/\D/g,'');return d.length>=9?'https://wa.me/'+(d.startsWith('0')?'27'+d.slice(1):d):''};
+const ICON={ok:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m6.2 10.3 2.6 2.5 5-5.4"/></svg>',
+  no:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8.5"/><path d="m7 7 6 6m0-6-6 6"/></svg>'};
+const STEPS=['Read your website','Found your links','Counted ways to reach you','Marked the red zones','Planned the fixes'];
+function stepper(){$('#rpSteps').innerHTML=STEPS.map(t=>`<li><i></i>${t}</li>`).join('');return[...$('#rpSteps').children]}
+function reveal(blocks,steps){const gap=still?0:420;
+  blocks.forEach((el,i)=>setTimeout(()=>{el.classList.add('in');const k=Math.min(i,steps.length-1);steps.forEach((s,j)=>{s.classList.toggle('done',j<k);s.classList.toggle('go',j===k)});
+    if(i===blocks.length-1)setTimeout(()=>steps.forEach(s=>{s.classList.remove('go');s.classList.add('done')}),gap)},120+i*gap))}
+function report(b,o,partialMsg){
+  $('#run').hidden=true;
+  const name=has(o.name)?o.name:b,src=safeUrl(has(o.sourceUrl)?o.sourceUrl:b),host=src?new URL(src).hostname.replace(/^www\./,''):b;
+  const so=o.socials||{},co=o.contacts||{};
+  const links=[['Website',src,host],['WhatsApp',waUrl(so.whatsapp),'One-tap chat'],['Facebook',has(so.facebook)?safeUrl(so.facebook):'','Page'],['Instagram',has(so.instagram)?safeUrl(so.instagram):'','Profile'],['LinkedIn',has(so.linkedin)?safeUrl(so.linkedin):'','Company page'],['TikTok',has(so.tiktok)?safeUrl(so.tiktok):'','Profile']];
+  const phones=(co.phones||[]).filter(has),emails=(co.emails||[]).filter(has),addr=has(co.address);
+  const reach=[['Phone number',phones.length>0],['Email address',emails.length>0],['Street address',addr]];
+  const nLinks=links.filter(l=>l[1]).length,nReach=reach.filter(r=>r[1]).length,total=nLinks+nReach;
+  const gaps=(o.gaps||[]).filter(g=>g&&has(g.text)),red=gaps.filter(g=>g.source!=='ai_opinion'),amb=gaps.filter(g=>g.source==='ai_opinion');
+  const services=(o.services||[]).filter(has).slice(0,8);
+  // what NOKA fixes: from what is missing, then the full-report checks
+  const fix=[];
+  if(!links[1][1])fix.push(['Add a one-tap WhatsApp button','Most people find you on a phone. One tap should start a chat with you.']);
+  if(!links[2][1]||!links[3][1])fix.push(['Link your Facebook and Instagram','So customers can see you are active and real before they call.']);
+  if(!addr||!has(o.location))fix.push(['Show your town and address','Google needs it to show you in “near me” searches.']);
+  if(!services.length)fix.push(['List your services clearly','One line each, so a stranger knows in five seconds what you do.']);
+  if(!phones.length)fix.push(['Put a phone number on every page','Customers who cannot find a number go to the next result.']);
+  fix.push(['Check your Google profile and reviews','Rating, photos and how fast you reply. This is the next part of your full report.']);
+  fix.push(['Compare you with competitors near you','Who customers pick instead, and why. Also in your full report.']);
+  const C=2*Math.PI*62,pct=total/9;
+  const seg=(n,of,cls)=>`<div class="rp-seg" aria-hidden="true">${Array.from({length:of},(_,i)=>`<i class="${i<n?cls:''}"></i>`).join('')}</div>`;
+  const pilot=WA+encodeURIComponent(`Hi NOKA, I ran the Growth Scan for ${name} (${host}). It found ${gaps.length} red zone${gaps.length===1?'':'s'}. I'd like a founding spot in the 30-Day Seen & Chosen Pilot.`);
+  const wrong=WA+encodeURIComponent(`Hi NOKA, my Growth Scan for ${name} (${host}) got something wrong: `);
+  const today=new Date().toLocaleDateString('en-ZA',{day:'numeric',month:'long',year:'numeric'});
+  const nf='<span class="rp-nf">Not found on your website</span>';
+  $('#rpMain').innerHTML=`
+  <div class="rp-blk rp-head"><p class="mono">Your Growth Scan</p><h2>${esc(name)}</h2>
+    <p class="mono rp-src">Read from ${src?`<a href="${esc(src)}" target="_blank" rel="noopener nofollow">${esc(host)}</a>`:esc(host)} · ${today}</p>
+    ${partialMsg?`<p class="rp-ok" style="margin-top:16px;border-left-color:var(--amb);background:rgba(245,165,36,.06)">${esc(partialMsg)}</p>`:''}</div>
+  <div class="rp-blk"><p class="mono">Who you are</p><h3>What your website tells a stranger</h3>
+    <p class="rp-ov">${has(o.overview)?esc(o.overview):'Your website does not say clearly what you do. A first-time visitor has to guess.'}</p>
+    <div class="rp-facts"><div><span class="mono">Where</span><b>${has(o.location)?esc(o.location):nf}</b></div><div><span class="mono">Who for</span><b>${has(o.audience)?esc(o.audience):nf}</b></div></div>
+    <p class="mono" style="margin-top:20px">Services</p><div class="rp-chips">${services.length?services.map(x=>`<span>${esc(x)}</span>`).join(''):nf}</div></div>
+  <div class="rp-blk"><p class="mono">At a glance</p><h3>The basics customers look for</h3>
+    <div class="rp-glance">
+      <div class="rp-ring" role="img" aria-label="${total} of 9 basics found"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-to="${C*(1-pct)}"/></svg><div><strong>${total}/9</strong><small>basics found</small></div></div>
+      <div class="rp-bars">
+        <div class="rp-bar"><div><span>Places to find you</span><span class="mono">${nLinks} of 6</span></div>${seg(nLinks,6,'ok')}</div>
+        <div class="rp-bar"><div><span>Ways to reach you</span><span class="mono">${nReach} of 3</span></div>${seg(nReach,3,'ok')}</div>
+        <div class="rp-bar"><div><span>Red zones</span><span class="mono">${red.length} found · ${amb.length} to check</span></div><div class="rp-seg" aria-hidden="true">${gaps.length?red.map(()=>'<i class="red"></i>').join('')+amb.map(()=>'<i class="amb"></i>').join(''):'<i></i>'}</div></div>
+      </div></div>
+    <p class="rp-note" style="margin-top:18px">A count of what your website shows, not a grade. Google reviews and competitors come in your full report.</p></div>
+  <div class="rp-blk"><p class="mono">Where customers find you</p><h3>Linked from your website</h3>
+    <div class="rp-links">${links.map(([n,u,d])=>u?`<a class="rp-link ok" href="${esc(u)}" target="_blank" rel="noopener nofollow">${ICON.ok}<div><b>${n}</b><span>${esc(d)}</span></div></a>`:`<div class="rp-link no">${ICON.no}<div><b>${n}</b><span>Not linked</span></div></div>`).join('')}
+      ${reach.map(([n,ok])=>`<div class="rp-link ${ok?'ok':'no'}">${ok?ICON.ok:ICON.no}<div><b>${n}</b><span>${ok?'On your site':'Not found'}</span></div></div>`).join('')}</div></div>
+  <div class="rp-blk"><p class="mono">Red zones</p><h3>Where customers slip away</h3>
+    ${gaps.length?`<ul class="rp-zones">${red.map(g=>`<li class="rp-zone"><em>On your page</em><span>${esc(g.text)}</span></li>`).join('')}${amb.map(g=>`<li class="rp-zone amb"><em>AI view</em><span>${esc(g.text)}</span></li>`).join('')}</ul>`
+      :`<p class="rp-ok">No red zones on your website itself. The next risks are usually on Google and with competitors, which your full report checks.</p>`}
+    ${amb.length?`<p class="rp-note" style="margin-top:14px">“AI view” items are an opinion from reading your page. A NOKA strategist checks them before we act.</p>`:''}</div>
+  <div class="rp-blk"><p class="mono">What NOKA fixes</p><h3>Your first moves</h3><ol class="rp-fix">${fix.slice(0,5).map(([t,d])=>`<li><div><b>${t}</b><small>${d}</small></div></li>`).join('')}</ol></div>
+  <div class="rp-blk"><p class="mono">What to expect</p><h3>The 30-Day Seen &amp; Chosen Pilot</h3>
+    <div class="rp-exp"><div><span class="mono">Week 1</span><b>Fixed fast</b><p>Google profile complete in 48 hours, review system running in 7 days. You approve everything first.</p></div>
+      <div><span class="mono">Weeks 2 to 4</span><b>Your weekly scoreboard</b><p>Google calls, direction requests and new reviews, you vs your competitors, every week on WhatsApp.</p></div>
+      <div><span class="mono">End of the month</span><b>You choose</b><p>Keep the founding price of R2 500 a month, or walk away and keep everything we set up.</p></div></div></div>
+  <div class="rp-blk rp-cta"><p class="mono">Next step</p><h3>Want us to fix this with you, free?</h3>
+    <p class="lead">Free for 30 days, no money from you. 5 founding spots in Nelson Mandela Bay. A NOKA strategist reads your scan and replies on WhatsApp.</p>
+    <div class="next"><a class="btn solid" href="${pilot}" target="_blank" rel="noopener">Claim a founding spot</a>
+      <a class="btn ghost" href="${wrong}" target="_blank" rel="noopener">Something wrong? Tell us</a>
+      <button class="btn ghost" type="button" id="rpAgain">Scan another business</button></div>
+    <p class="mono" style="margin-top:14px">Opens WhatsApp to 073 813 8102. Nothing is sent until you press send.</p></div>
+  <p class="rp-note">Read automatically from the public pages of ${esc(host)}. We only use what your website shows.</p>`;
+  $('#rpAgain').addEventListener('click',again);
+  const sec=$('#scanReport');sec.hidden=false;sec.scrollIntoView({behavior:'auto'});
+  const blocks=[...$('#rpMain').querySelectorAll('.rp-blk')];
+  // step k ticks as its block appears: head+who=0, glance+links=1-2, zones=3, fixes=4
+  reveal(blocks,stepper());
+  setTimeout(()=>{const fg=sec.querySelector('.rp-ring .fg');if(fg)fg.style.strokeDashoffset=fg.dataset.to},still?0:1100)}
+function failed(b,res){
+  $('#run').hidden=true;stepper().forEach(s=>s.classList.remove('go','done'));
+  const title={visitor_limit:'You have used today’s free scans',global_limit:'We are at today’s scan limit',bot_check_failed:'We could not confirm you are human',fetch_failed:'We could not open that website',ai_failed:'Our agents could not finish'}[res.code]||'We could not finish this scan';
+  const wa=WA+encodeURIComponent(`Hi NOKA, please run a free Growth Scan for my business: ${b}`);
+  $('#rpMain').innerHTML=`<div class="rp-blk rp-err"><p class="mono">Your Growth Scan · ${esc(b)}</p><h3>${title}</h3><p class="lead">${esc(res.msg)}</p>
+    <div class="next" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">Send it to us on WhatsApp</a><button class="btn ghost" type="button" id="rpAgain">Try again</button></div>
+    <p class="mono" style="margin-top:14px">On WhatsApp a NOKA strategist runs the scan by hand and replies in the same chat.</p></div>`;
+  $('#rpAgain').addEventListener('click',again);
+  const sec=$('#scanReport');sec.hidden=false;sec.scrollIntoView({behavior:'auto'});reveal([...$('#rpMain').querySelectorAll('.rp-blk')],[])}
+function again(){$('#scanReport').hidden=true;clearTimeout(window._rs);G.reset();$('.core').classList.remove('hide');scrollTo({top:0,behavior:still?'auto':'smooth'});const i=$('#biz');i.value='';setTimeout(()=>i.focus({preventScroll:true}),still?0:500)}
 }
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nokaTs" async defer></script>
+<div class="prep" id="prep" role="status" aria-live="polite" hidden>
+  <div class="box">
+    <div class="orb" aria-hidden="true"><div class="ring"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div>
+      <svg class="mark" viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14"/><path d="M20 46V20l22 26V24"/><circle cx="44" cy="18" r="4.2"/></svg></div>
+    <h2>Preparing your Growth Scan</h2>
+    <p class="for">for <span id="prepFor"></span></p>
+    <p class="pst mono" id="prepSt"></p>
+    <div class="bar"><u></u></div>
+  </div>
+</div>
 </body>
 </html>
