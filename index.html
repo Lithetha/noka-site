@@ -579,17 +579,18 @@ if(!still)requestAnimationFrame(gloop);
 }
 // ---- bot check (Cloudflare Turnstile, invisible unless it needs a tap) ----
 const TS_KEY='0x4AAAAAAGmUiys6SJSfa0CQ',API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/business-overview';
-let tsId=null,tsTok='',tsClick=false,tsWait=[];
+let tsId=null,tsTok='',tsClick=false,tsWait=[],tsTries=0;
 const tsGive=t=>{tsWait.splice(0).forEach(f=>f(t))};
 window.nokaTs=()=>{try{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'business_overview',theme:'dark',appearance:'interaction-only','refresh-expired':'auto',
-  callback:t=>{tsTok=t;tsClick=false;tsGive(t)},'expired-callback':()=>{tsTok=''},'before-interactive-callback':()=>{tsClick=true},'error-callback':()=>{tsTok='';tsGive('')}})}catch(e){tsId=null}};
+  callback:t=>{tsTok=t;tsClick=false;tsTries=0;tsGive(t)},'expired-callback':()=>{tsTok=''},'before-interactive-callback':()=>{tsClick=true},'timeout-callback':()=>{tsTok='';tsRetry()},'error-callback':()=>{tsTok='';tsRetry();return true}})}catch(e){tsId=null}};
+function tsRetry(){if(tsTries<2&&tsId!==null){tsTries++;setTimeout(()=>{try{turnstile.reset(tsId)}catch(e){tsGive('')}},1500)}else tsGive('')}
 const tsToken=ms=>tsTok?Promise.resolve(tsTok):new Promise(r=>{tsWait.push(r);setTimeout(()=>r(''),ms)});
-const tsReset=()=>{tsTok='';try{tsId!==null&&turnstile.reset(tsId)}catch(e){}};
+const tsReset=()=>{tsTok='';tsTries=0;try{tsId!==null&&turnstile.reset(tsId)}catch(e){}};
 // ---- the scan call: resolves to {kind:ok|partial|input|error|fallback} ----
 const clean=b=>b.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
 async function overview(site){
-  const token=await tsToken(8000);
-  if(!token)return{kind:'fallback'};
+  const token=await tsToken(25000);
+  if(!token){tsReset();return{kind:'error',code:'bot_check_failed',msg:'The quick security check did not finish. This is usually a slow connection or an antivirus web shield. Press Try again in a moment.'}}
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({website:site,turnstileToken:token}),signal:ctl.signal});
@@ -720,7 +721,7 @@ function report(b,o,partialMsg){
   setTimeout(()=>{const fg=sec.querySelector('.rp-ring .fg');if(fg)fg.style.strokeDashoffset=fg.dataset.to},still?0:1100)}
 function failed(b,res){
   $('#run').hidden=true;stepper().forEach(s=>s.classList.remove('go','done'));
-  const title={visitor_limit:'You have used today’s free scans',global_limit:'We are at today’s scan limit',bot_check_failed:'We could not confirm you are human',fetch_failed:'We could not open that website',ai_failed:'Our agents could not finish'}[res.code]||'We could not finish this scan';
+  const title={visitor_limit:'You have used today’s free scans',global_limit:'We are at today’s scan limit',bot_check_failed:'The quick security check did not finish',fetch_failed:'We could not open that website',ai_failed:'Our agents could not finish'}[res.code]||'We could not finish this scan';
   const wa=WA+encodeURIComponent(`Hi NOKA, please run a free Growth Scan for my business: ${b}`);
   $('#rpMain').innerHTML=`<div class="rp-blk rp-err"><p class="mono">Your Growth Scan · ${esc(b)}</p><h3>${title}</h3><p class="lead">${esc(res.msg)}</p>
     <div class="next" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">Send it to us on WhatsApp</a><button class="btn ghost" type="button" id="rpAgain">Try again</button></div>
