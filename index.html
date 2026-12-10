@@ -59,6 +59,7 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="NOKA Acquire home"><img src="noka-mark.png" alt="" width="34" height="34">NOKA <span>Acquire</span></a>
   <div class="links"><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <a class="btn ghost rhome" href="#top" id="navHome">&larr; Home</a>
   <a class="btn solid" href="#top"><span class="lg">Scan my business</span><span class="sm">Scan</span></a>
 </div></nav>
 
@@ -285,6 +286,21 @@ a.rp-link:hover{border-color:var(--amb)}
 </div></section>
 
 <style>
+.rhome{display:none}
+.rp-lead form{display:grid;gap:14px;margin-top:22px;max-width:560px}
+.rp-lead label.f{display:grid;gap:6px;font-size:14px;color:#cfc9bd}
+.rp-lead input[type=text],.rp-lead input[type=tel],.rp-lead input[type=email]{background:#0c0b0a;border:1px solid var(--line);color:var(--ink,#f3efe6);padding:14px 16px;font:inherit;font-size:16px;border-radius:0}
+.rp-lead input:focus{outline:2px solid var(--amb);outline-offset:1px}
+.rp-lead .ck{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;font-size:14px;color:#cfc9bd}
+.rp-lead .ck input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--amb)}
+.rp-lead .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.rp-lead .msg{font-size:15px;min-height:1em}
+.rp-lead .msg.err{color:#ff8a6b}
+.rp-lead .done{border-left:3px solid #7fd08b;background:rgba(127,208,139,.07);padding:16px 18px;margin-top:20px}
+body.rmode .rhome{display:inline-flex}
+body.rmode nav .links,body.rmode nav .btn.solid{display:none}
+body.rmode .hero,body.rmode #agents,body.rmode #how,body.rmode #report,body.rmode #pricing,body.rmode #future,body.rmode #faq,body.rmode .band.end{display:none!important}
+body.rmode #scanReport,body.rmode #run{min-height:calc(100svh - 80px)}
 #agents{position:relative}
 .ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
 .agent{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 26px 34px;min-height:220px;display:flex;flex-direction:column;gap:12px;transition:background .25s}
@@ -579,6 +595,7 @@ if(!still)requestAnimationFrame(gloop);
 }
 // ---- bot check (Cloudflare Turnstile, invisible unless it needs a tap) ----
 const TS_KEY='0x4AAAAAAGmUiys6SJSfa0CQ',API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/business-overview';
+const LEAD_API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/scan-lead';
 let tsId=null,tsTok='',tsClick=false,tsWait=[],tsTries=0;
 const tsGive=t=>{tsWait.splice(0).forEach(f=>f(t))};
 window.nokaTs=()=>{try{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'business_overview',theme:'dark',appearance:'interaction-only','refresh-expired':'auto',
@@ -628,7 +645,7 @@ function showRun(b,hasSite,what,tScroll,tRows){
   $('#tasks').innerHTML=AG.map(([n,t])=>`<div class="task"><i></i><b>${n}</b><span>${esc(t.replace('{b}',b).replace('{web}',web))}</span></div>`).join('');
   $('#runState').textContent='assigning';
   const sec=$('#run');sec.hidden=false;
-  setTimeout(()=>sec.scrollIntoView({behavior:'auto'}),tScroll);
+  setTimeout(enterR,tScroll);
   const rows=[...document.querySelectorAll('.task')];
   rows.forEach((r,i)=>setTimeout(()=>{r.classList.add('go');if(i>0)rows[i-1].classList.replace('go','done');if(i===rows.length-1)setTimeout(()=>{r.classList.replace('go','done');$('#runState').textContent='ready to start'},500)},tRows+i*(still?0:420)))}
 function runScan(b,hasSite,what){window._scanning=true;setTimeout(()=>window._scanning=false,16000);
@@ -641,6 +658,34 @@ function runScan(b,hasSite,what){window._scanning=true;setTimeout(()=>window._sc
     else if(res.kind==='input'){clearTimeout(window._rs);G.reset();$('.core').classList.remove('hide');scrollTo({top:0});$('#scanErr').textContent=res.msg||'Check the website address and try again.';$('#biz').focus()}
     else if(res.kind==='error')failed(b,res);
     else showRun(b,true,'',0,still?0:300)}),P)}
+// ---- results mode: the report gets its own screen; Home brings the site back ----
+try{history.scrollRestoration='manual'}catch(e){}
+function enterR(){if(!document.body.classList.contains('rmode')){document.body.classList.add('rmode');try{history.pushState({noka:'report'},'')}catch(e){}}scrollTo({top:0,behavior:'auto'})}
+function exitR(){document.body.classList.remove('rmode');$('#scanReport').hidden=true;$('#run').hidden=true}
+addEventListener('popstate',()=>{if(document.body.classList.contains('rmode')){exitR();again(true)}});
+$('#navHome').addEventListener('click',e=>{e.preventDefault();again()});
+$('nav .logo').addEventListener('click',e=>{if(document.body.classList.contains('rmode')){e.preventDefault();again()}});
+// ---- full-report request: saves the lead (with consent) ----
+function leadForm(scan){const f=$('#leadForm');if(!f)return;const msg=f.querySelector('.msg'),btn=f.querySelector('button');
+  f.addEventListener('submit',async e=>{e.preventDefault();msg.className='msg';msg.textContent='';
+    const v=n=>f.elements[n].value.trim(),wa=v('whatsapp').replace(/[^\d+]/g,''),em=v('email');
+    if(v('contactName').length<2){msg.className='msg err';msg.textContent='Please add your name.';f.elements.contactName.focus();return}
+    if(!wa&&!em){msg.className='msg err';msg.textContent='Add a WhatsApp number or an email so we can send your report.';f.elements.whatsapp.focus();return}
+    if(wa&&!/^(\+?27|0)\d{9}$/.test(wa)){msg.className='msg err';msg.textContent='Check the WhatsApp number, like 073 123 4567.';f.elements.whatsapp.focus();return}
+    if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){msg.className='msg err';msg.textContent='Check the email address.';f.elements.email.focus();return}
+    if(!f.elements.consentReport.checked){msg.className='msg err';msg.textContent='Tick "Send me my full report" so we may send it.';return}
+    const body={...scan,contactName:v('contactName'),whatsapp:wa,email:em,consentReport:true,consentMarketing:f.elements.consentMarketing.checked,company_url:v('company_url')};
+    btn.disabled=true;btn.textContent='Sending...';
+    let ok=false;try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+      const r=await fetch(LEAD_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});clearTimeout(t);
+      const j=await r.json().catch(()=>null);ok=r.ok&&j&&j.ok;
+      if(!ok&&j&&j.error==='rate_limited'){btn.disabled=false;btn.textContent='Send me my full report';msg.className='msg err';msg.textContent=j.message||'Too many requests today. Please try again tomorrow.';return}
+    }catch(e){}
+    if(ok){f.outerHTML=`<div class="done"><b>Got it, ${esc(body.contactName)}.</b><p style="margin-top:6px">Your full report for ${esc(scan.business)} comes within 24 hours${wa?' on WhatsApp':''}${wa&&em?' and':''}${em?' by email':''}.</p></div>`;return}
+    // backup if saving failed: hand the same details to email, nothing lost
+    const txt=`Full report request\nBusiness: ${scan.business} (${scan.website})\nName: ${body.contactName}\nWhatsApp: ${wa||'-'}\nEmail: ${em||'-'}\nTips: ${body.consentMarketing?'yes':'no'}\nRed zones: ${scan.redZones}`;
+    btn.disabled=false;btn.textContent='Send me my full report';msg.className='msg err';
+    msg.innerHTML=`We could not save that just now. <a href="mailto:klaaslithetha@gmail.com?subject=${encodeURIComponent('Full report: '+scan.business)}&body=${encodeURIComponent(txt)}" style="color:var(--amb)">Send it by email instead</a> and we will reply.`})}
 // ---- the on-page report ----
 const has=v=>typeof v==='string'&&v.trim()&&v.trim().toLowerCase()!=='not found';
 const safeUrl=u=>{try{const x=new URL(/^https?:\/\//i.test(u)?u:'https://'+u);return /^https?:$/.test(x.protocol)?x.href:''}catch(e){return ''}};
@@ -706,6 +751,19 @@ function report(b,o,partialMsg){
     <div class="rp-exp"><div><span class="mono">Week 1</span><b>Fixed fast</b><p>Google profile complete in 48 hours, review system running in 7 days. You approve everything first.</p></div>
       <div><span class="mono">Weeks 2 to 4</span><b>Your weekly scoreboard</b><p>Google calls, direction requests and new reviews, you vs your competitors, every week on WhatsApp.</p></div>
       <div><span class="mono">End of the month</span><b>You choose</b><p>Keep the founding price of R2 500 a month, or walk away and keep everything we set up.</p></div></div></div>
+  <div class="rp-blk rp-lead" id="rpLead"><p class="mono">Full report</p><h3>See how you compare with your top 3 competitors</h3>
+    <p class="lead">Your Google rating and reviews next to the 3 businesses customers pick instead, what's missing on your Google profile, and one fix you can do today. Free, within 24 hours on weekdays.</p>
+    <form id="leadForm" novalidate>
+      <label class="f">Your name<input type="text" name="contactName" autocomplete="name" maxlength="80" required></label>
+      <label class="f">WhatsApp number<input type="tel" name="whatsapp" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="e.g. 073 123 4567"></label>
+      <label class="f">Email (optional)<input type="email" name="email" autocomplete="email" maxlength="120" placeholder="you@yourbusiness.co.za"></label>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="company_url" tabindex="-1" autocomplete="off"></label></div>
+      <label class="ck"><input type="checkbox" name="consentReport" required><span>Send me my full report. <small style="color:#8f897d">(Required)</small></span></label>
+      <label class="ck"><input type="checkbox" name="consentMarketing"><span>Also send me occasional tips to get more customers. I can say stop at any time.</span></label>
+      <div><button class="btn solid" type="submit">Send me my full report</button></div>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="rp-note">We only use these details to send what you ticked. We never share or sell them. Reply "stop" at any time and we delete them.</p>
+    </form></div>
   <div class="rp-blk rp-cta"><p class="mono">Next step</p><h3>Want us to fix this with you, free?</h3>
     <p class="lead">Free for 30 days, no money from you. 5 founding spots in Nelson Mandela Bay. A NOKA strategist reads your scan and replies on WhatsApp.</p>
     <div class="next"><a class="btn solid" href="${pilot}" target="_blank" rel="noopener">Claim a founding spot</a>
@@ -714,7 +772,8 @@ function report(b,o,partialMsg){
     <p class="mono" style="margin-top:14px">Opens WhatsApp to 073 813 8102. Nothing is sent until you press send.</p></div>
   <p class="rp-note">Read automatically from the public pages of ${esc(host)}. We only use what your website shows.</p>`;
   $('#rpAgain').addEventListener('click',again);
-  const sec=$('#scanReport');sec.hidden=false;sec.scrollIntoView({behavior:'auto'});
+  leadForm({business:name,website:host,redZones:red.length,toCheck:amb.length,gaps:gaps.map(g=>g.text).slice(0,8),basicsFound:total});
+  const sec=$('#scanReport');sec.hidden=false;enterR();
   const blocks=[...$('#rpMain').querySelectorAll('.rp-blk')];
   // step k ticks as its block appears: head+who=0, glance+links=1-2, zones=3, fixes=4
   reveal(blocks,stepper());
@@ -727,8 +786,8 @@ function failed(b,res){
     <div class="next" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn solid" href="${wa}" target="_blank" rel="noopener">Send it to us on WhatsApp</a><button class="btn ghost" type="button" id="rpAgain">Try again</button></div>
     <p class="mono" style="margin-top:14px">On WhatsApp a NOKA strategist runs the scan by hand and replies in the same chat.</p></div>`;
   $('#rpAgain').addEventListener('click',again);
-  const sec=$('#scanReport');sec.hidden=false;sec.scrollIntoView({behavior:'auto'});reveal([...$('#rpMain').querySelectorAll('.rp-blk')],[])}
-function again(){$('#scanReport').hidden=true;clearTimeout(window._rs);G.reset();$('.core').classList.remove('hide');scrollTo({top:0,behavior:still?'auto':'smooth'});const i=$('#biz');i.value='';setTimeout(()=>i.focus({preventScroll:true}),still?0:500)}
+  const sec=$('#scanReport');sec.hidden=false;enterR();reveal([...$('#rpMain').querySelectorAll('.rp-blk')],[])}
+function again(fromBack){const wasR=document.body.classList.contains('rmode');exitR();if(wasR&&!fromBack){try{if(history.state&&history.state.noka==='report')history.back()}catch(e){}}$('#scanReport').hidden=true;clearTimeout(window._rs);G.reset();$('.core').classList.remove('hide');scrollTo({top:0,behavior:still?'auto':'smooth'});const i=$('#biz');i.value='';setTimeout(()=>i.focus({preventScroll:true}),still?0:500)}
 }
 </script>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=nokaTs" async defer></script>
