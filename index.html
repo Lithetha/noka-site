@@ -597,17 +597,19 @@ if(!still)requestAnimationFrame(gloop);
 const TS_KEY='0x4AAAAAAGmUiys6SJSfa0CQ',API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/business-overview';
 const LEAD_API='https://qzqwuakafxypvcovxaul.supabase.co/functions/v1/scan-lead';
 let tsId=null,tsTok='',tsClick=false,tsWait=[],tsTries=0;
-const tsGive=t=>{tsWait.splice(0).forEach(f=>f(t))};
+const tsGive=t=>{const w=tsWait.splice(0);if(t&&w.length){tsTok='';w[0](t);w.slice(1).forEach(f=>f(''))}else w.forEach(f=>f(t))};
 window.nokaTs=()=>{try{tsId=turnstile.render('#ts',{sitekey:TS_KEY,action:'business_overview',theme:'dark',appearance:'interaction-only','refresh-expired':'auto',
   callback:t=>{tsTok=t;tsClick=false;tsTries=0;tsGive(t)},'expired-callback':()=>{tsTok=''},'before-interactive-callback':()=>{tsClick=true},'timeout-callback':()=>{tsTok='';tsRetry()},'error-callback':()=>{tsTok='';tsRetry();return true}})}catch(e){tsId=null}};
 function tsRetry(){if(tsTries<2&&tsId!==null){tsTries++;setTimeout(()=>{try{turnstile.reset(tsId)}catch(e){tsGive('')}},1500)}else tsGive('')}
-const tsToken=ms=>tsTok?Promise.resolve(tsTok):new Promise(r=>{tsWait.push(r);setTimeout(()=>r(''),ms)});
+const tsToken=ms=>{if(tsTok){const t=tsTok;tsTok='';return Promise.resolve(t)}return new Promise(r=>{tsWait.push(r);setTimeout(()=>r(''),ms)})};
 const tsReset=()=>{tsTok='';tsTries=0;try{tsId!==null&&turnstile.reset(tsId)}catch(e){}};
 // ---- the scan call: resolves to {kind:ok|partial|input|error|fallback} ----
 const clean=b=>b.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
+let ovBusy=false;
 async function overview(site){
+  ovBusy=true;
   const token=await tsToken(25000);
-  if(!token){tsReset();return{kind:'error',code:'bot_check_failed',msg:'The quick security check did not finish. This is usually a slow connection or an antivirus web shield. Press Try again in a moment.'}}
+  if(!token){tsReset();ovBusy=false;return{kind:'error',code:'bot_check_failed',msg:'The quick security check did not finish. This is usually a slow connection or an antivirus web shield. Press Try again in a moment.'}}
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({website:site,turnstileToken:token}),signal:ctl.signal});
@@ -618,12 +620,12 @@ async function overview(site){
     if(j.error==='invalid_website'||j.error==='invalid_request')return{kind:'input',msg:j.message};
     return{kind:'error',code:j.error,msg:j.message||'Something went wrong on our side.'};
   }catch(e){return{kind:'fallback'}}
-  finally{clearTimeout(t);tsReset()}
+  finally{clearTimeout(t);tsReset();ovBusy=false}
 }
 // ---- one-input scan ----
 const AG=[['Director','Planning the scan for {b}'],['Scout','Finding competitors near {b}'],['Google agent','Checking rating, reviews and Maps position'],['Website agent','{web}'],['Social agent','Reading Facebook and Instagram activity'],['Ads agent','Looking for ads you and competitors run'],['Fact-checker','Holding every finding to a source']];
 const WA='https://wa.me/27738138102?text=';
-$('#scan').addEventListener('submit',e=>{e.preventDefault();const b=clean($('#biz').value);
+$('#scan').addEventListener('submit',e=>{e.preventDefault();if(ovBusy)return;const b=clean($('#biz').value);
   if(b.length<4||!/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(b)){$('#scanErr').textContent='Type your website, like yourbusiness.co.za. No website? Use the link below.';$('#biz').focus();return}
   if(!tsTok&&tsClick){$('#scanErr').textContent='Tick the quick check below the box first, then press Scan.';return}
   runScan(b,true,'')});
