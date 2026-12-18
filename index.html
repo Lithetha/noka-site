@@ -608,8 +608,7 @@ const clean=b=>b.trim().replace(/^https?:\/\//i,'').replace(/\/+$/,'');
 let ovBusy=false;
 async function overview(site){
   ovBusy=true;
-  const token=await tsToken(25000);
-  if(!token){tsReset();ovBusy=false;return{kind:'error',code:'bot_check_failed',msg:'The quick security check did not finish. This is usually a slow connection or an antivirus web shield. Press Try again in a moment.'}}
+  const token=await tsToken(8000);
   const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),45000);
   try{
     const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({website:site,turnstileToken:token}),signal:ctl.signal});
@@ -627,7 +626,6 @@ const AG=[['Director','Planning the scan for {b}'],['Scout','Finding competitors
 const WA='https://wa.me/27738138102?text=';
 $('#scan').addEventListener('submit',e=>{e.preventDefault();if(ovBusy)return;const b=clean($('#biz').value);
   if(b.length<4||!/^[^\s/]+\.[a-z]{2,}(\/\S*)?$/i.test(b)){$('#scanErr').textContent='Type your website, like yourbusiness.co.za. No website? Use the link below.';$('#biz').focus();return}
-  if(!tsTok&&tsClick){$('#scanErr').textContent='Tick the quick check below the box first, then press Scan.';return}
   runScan(b,true,'')});
 function prep(b,D,until){return new Promise(done=>{const el=$('#prep'),st=$('#prepSt'),dots=[...el.querySelectorAll('.ring i')];$('#prepFor').textContent=b;
   dots.forEach(d=>d.classList.remove('lit'));el.classList.remove('wait');el.hidden=false;el.style.setProperty('--d',D+'ms');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
