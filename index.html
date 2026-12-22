@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050505">
-<title>NOKA Acquire | More Google calls for Gqeberha &amp; Kariega trades</title>
-<meta name="description" content="Free Growth Scan for Nelson Mandela Bay businesses. See where customers pick your competitors instead, and what to fix first.">
+<title>NOKA Acquire | More calls and WhatsApps for South African trades</title>
+<meta name="description" content="Free Growth Scan for South African businesses. See where customers pick your competitors instead, and what to fix first.">
 <link rel="icon" href="noka-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,500;0,700;1,200;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -59,7 +59,7 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="NOKA Acquire home"><img src="noka-mark.png" alt="" width="34" height="34">NOKA <span>Acquire</span></a>
-  <div class="links"><a href="#agents">Agents</a><a href="#how">How it works</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#what">What you get</a><a href="#how">How it works</a><a href="#report">Report</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
   <a class="btn ghost rhome" href="#top" id="navHome">&larr; Home</a>
   <a class="btn solid" href="#top"><span class="lg">Scan my business</span><span class="sm">Scan</span></a>
 </div></nav>
@@ -147,12 +147,24 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
 @keyframes fade{from{opacity:0}}
 @media(max-width:980px){.hero{height:auto;max-height:none;min-height:0;padding-top:96px;padding-bottom:48px}.hgrid{display:block;padding:0;height:auto}.hgrid>.stage{position:relative;inset:auto;height:clamp(230px,62vw,320px);margin:4px calc(-1 * max(5vw,16px)) 0}.hero h1{font-size:clamp(34px,9.4vw,52px);max-width:none}.hero h1 b,.hero h1 em{display:inline}.side{margin-top:0}.strip{margin-top:28px}.core strong{font-size:clamp(34px,10.5vw,60px);white-space:nowrap}.core{left:50%}}
 </style>
+<style>
+/* laptop: headline and scan box on the left, globe in its own right half, so nothing can overlap */
+@media(min-width:981px){
+.hgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:40px;padding:120px 0 40px;align-content:start}
+.hero h1{grid-column:1;grid-row:1;font-size:clamp(38px,min(4vw,7.6svh),64px);max-width:none}
+.side{grid-column:1;grid-row:2;align-self:start;margin-top:26px;max-width:520px}
+.side .lead{margin-bottom:18px}
+.strip{grid-column:2;grid-row:3;align-self:end;justify-self:end}
+.core{left:calc(50% + min(90vw,1240px)*.27)}
+.core strong{font-size:clamp(40px,min(4.6vw,9svh),76px);white-space:nowrap}
+}
+</style>
 <header class="hero" id="top">
   <div class="hgrid">
     <h1 class="rise"><b>More calls and WhatsApps</b> <em>from people already searching for what you do.</em></h1>
     <div class="stage" aria-hidden="true"><canvas id="flow"></canvas><canvas id="globe"></canvas><div class="core"><span class="mono">Free</span><strong>Growth Scan</strong></div></div>
     <div class="side">
-      <p class="lead rise d1">For trades in Gqeberha, Kariega and Despatch. See where customers slip away to competitors, and what to fix first. Type your website and the scan runs right here.</p>
+      <p class="lead rise d1">For trades and local businesses across South Africa. See where customers slip away to competitors, and what to fix first. Type your website and the scan runs right here.</p>
       <form class="scan rise d2" id="scan" novalidate>
         <label for="biz" class="sr">Your business website</label>
         <input id="biz" class="w" autocomplete="url" inputmode="url" placeholder="yourbusiness.co.za">
@@ -168,19 +180,19 @@ nav .sm{display:none}nav .btn{min-height:58px;white-space:nowrap;border:0;border
     <button type="button" class="x" id="nwX" aria-label="Close">&times;</button>
     <span class="mono kicker">No website needed</span>
     <h2 id="nwT">Tell us about your business</h2>
-    <p class="sub">Our agents will find you on Google Maps and Facebook from your answers.</p>
+    <p class="sub">We will find you on Google Maps and Facebook from your answers.</p>
     <label for="nwName">Business name</label>
     <input id="nwName" autocomplete="organization" placeholder="e.g. Alan&rsquo;s Car Repairs">
     <label for="nwWhat">What do you do?</label>
     <textarea id="nwWhat" rows="2" placeholder="e.g. Car services, brakes and gearbox repairs"></textarea>
     <label for="nwTown">Town or area</label>
-    <input id="nwTown" autocomplete="address-level2" placeholder="e.g. Kariega">
+    <input id="nwTown" autocomplete="address-level2" placeholder="e.g. Polokwane or Gqeberha">
     <p class="err" id="nwErr" role="alert"></p>
     <button class="btn solid wide" type="submit">Scan my business</button>
     <p class="mono foot">Free &middot; No sign-up &middot; Report on WhatsApp</p>
   </form>
 </dialog>
-    <div class="strip mono rise d3"><div><b>NMB</b>local, on WhatsApp</div><div><b>1</b>box to type</div></div>
+    <div class="strip mono rise d3"><div><b>SA</b>nationwide, on WhatsApp</div><div><b>1</b>box to type</div></div>
   </div>
 </header>
 
@@ -300,9 +312,9 @@ a.rp-link:hover{border-color:var(--amb)}
 .rp-lead .done{border-left:3px solid #7fd08b;background:rgba(127,208,139,.07);padding:16px 18px;margin-top:20px}
 body.rmode .rhome{display:inline-flex}
 body.rmode nav .links,body.rmode nav .btn.solid{display:none}
-body.rmode .hero,body.rmode #agents,body.rmode #how,body.rmode #report,body.rmode #pricing,body.rmode #future,body.rmode #faq,body.rmode .band.end{display:none!important}
+body.rmode .hero,body.rmode #what,body.rmode #how,body.rmode #report,body.rmode #pricing,body.rmode #future,body.rmode #faq,body.rmode .band.end{display:none!important}
 body.rmode #scanReport,body.rmode #run{min-height:calc(100svh - 80px)}
-#agents{position:relative}
+#what{position:relative}
 .ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:56px}
 .agent{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 26px 34px;min-height:220px;display:flex;flex-direction:column;gap:12px;transition:background .25s}
 .agent:hover{background:#0e0d0b}
@@ -310,20 +322,18 @@ body.rmode #scanReport,body.rmode #run{min-height:calc(100svh - 80px)}
 .agent p{color:#aaa497;font-weight:300}
 .agent.dir{grid-column:span 2;background:radial-gradient(120% 140% at 100% 0%,rgba(245,165,36,.16),transparent 60%)}
 .agent.dir h3{font-size:34px}
+@media(min-width:901px){.ag.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:900px){.ag{grid-template-columns:repeat(2,minmax(0,1fr))}.agent.dir{grid-column:1/-1}}
 @media(max-width:520px){.ag{grid-template-columns:minmax(0,1fr)}.agent{min-height:0}}
 </style>
-<section class="band" id="agents"><div class="wrap">
-  <p class="mono">The team</p>
-  <h2 style="margin-top:14px;max-width:16ch">Seven agents. <em>One job: more customers for you.</em></h2>
-  <div class="ag">
-    <div class="agent dir"><span class="mono">01 · overseer</span><h3>The Director</h3><p>Plans the scan, sends each agent out, weighs everything they find, scores your business and writes your growth plan in plain language.</p></div>
-    <div class="agent"><span class="mono">02</span><h3>Scout</h3><p>Finds the competitors customers pick instead of you.</p></div>
-    <div class="agent"><span class="mono">03</span><h3>Google agent</h3><p>Rating, reviews, photos, hours, and where you rank on Maps.</p></div>
-    <div class="agent"><span class="mono">04</span><h3>Website agent</h3><p>Speed on a phone, and whether a visitor can reach you in one tap.</p></div>
-    <div class="agent"><span class="mono">05</span><h3>Social agent</h3><p>How alive and trusted your Facebook and Instagram look.</p></div>
-    <div class="agent"><span class="mono">06</span><h3>Ads agent</h3><p>Which ads you and your competitors are running right now.</p></div>
-    <div class="agent"><span class="mono">07 · guard</span><h3>Fact-checker</h3><p>Blocks every price, claim or contact detail that isn't backed by a source. No made-up numbers, ever.</p></div>
+<section class="band" id="what"><div class="wrap">
+  <p class="mono">What you get</p>
+  <h2 style="margin-top:14px;max-width:18ch">Four things decide who gets the call. <em>We fix all four.</em></h2>
+  <div class="ag four">
+    <div class="agent"><span class="mono">01 · seen</span><h3>You show up</h3><p>Your Google profile, complete in 48 hours: the right services, hours, photos and phone number. Then a fresh post every week.</p></div>
+    <div class="agent"><span class="mono">02 · chosen</span><h3>You look trusted</h3><p>A simple way to ask every happy customer for a review, running in 7 days. We reply to the reviews too, good and bad.</p></div>
+    <div class="agent"><span class="mono">03 · booked</span><h3>You answer first</h3><p>WhatsApp greets every enquiry straight away, even while you are on a roof or under a car.</p></div>
+    <div class="agent"><span class="mono">04 · proof</span><h3>You see it working</h3><p>Every week on WhatsApp: your calls, your new reviews, and how you compare with the businesses near you.</p></div>
   </div>
 </div></section>
 
@@ -339,10 +349,10 @@ body.rmode #scanReport,body.rmode #run{min-height:calc(100svh - 80px)}
 </style>
 <section class="band" id="how"><div class="wrap">
   <p class="mono">How it works</p>
-  <h2 style="margin-top:14px;max-width:18ch">You type one thing. <em>The agents do the rest.</em></h2>
+  <h2 style="margin-top:14px;max-width:18ch">You type one thing. <em>We do the rest.</em></h2>
   <div class="flow">
     <div class="st"><h3>Type your business</h3><p>Just the name or website. No forms, no logins, no marketing words.</p></div>
-    <div class="st"><h3>Agents scan everything</h3><p>Google, website, Facebook, Instagram and ads, side by side with the businesses near you.</p></div>
+    <div class="st"><h3>See what costs you calls</h3><p>The free scan reads your website and shows what stops a customer from calling, on this page, in about a minute.</p></div>
     <div class="st"><h3>Get your plan on WhatsApp</h3><p>Your score, your biggest leaks and what to fix first. Then we fix it with you, measured by real enquiries.</p></div>
   </div>
 </div></section>
@@ -412,7 +422,7 @@ body.rmode #scanReport,body.rmode #run{min-height:calc(100svh - 80px)}
   <h2 style="margin-top:14px">Start with a free scan. <em>Stay because it works.</em></h2>
   <div class="tiers">
     <div class="tier"><h3>Growth Scan</h3><div class="pr">Free</div><ul><li>What your website tells a stranger</li><li>Where customers can and can't find you</li><li>Your red zones, ranked</li><li>On this page in under a minute</li></ul><a class="btn" href="#top">Scan my business</a></div>
-    <div class="tier hot"><p class="mono" style="color:var(--amb)">Nelson Mandela Bay</p><h3>Seen &amp; Chosen</h3><div class="pr">R2&nbsp;500 <small>/ month</small></div><ul><li>Google profile complete in 48 hours</li><li>Review system running in 7 days</li><li>Instant replies on WhatsApp, so no enquiry goes cold</li><li>You vs your top 3 competitors</li><li>Weekly scoreboard on WhatsApp</li></ul><p class="mono">No contract. If your Google calls and direction requests aren't up on the month before, month 2 is free.</p><a class="btn solid" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%27d%20like%20to%20know%20more%20about%20Seen%20%26%20Chosen.%20My%20business%20is%3A%20" target="_blank" rel="noopener">Talk to us on WhatsApp</a></div>
+    <div class="tier hot"><p class="mono" style="color:var(--amb)">Anywhere in South Africa</p><h3>Seen &amp; Chosen</h3><div class="pr">R2&nbsp;500 <small>/ month</small></div><ul><li>Google profile complete in 48 hours</li><li>Review system running in 7 days</li><li>Instant replies on WhatsApp, so no enquiry goes cold</li><li>You vs your top 3 competitors</li><li>Weekly scoreboard on WhatsApp</li></ul><p class="mono">No contract. If your Google calls and direction requests aren't up on the month before, month 2 is free.</p><a class="btn solid" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%27d%20like%20to%20know%20more%20about%20Seen%20%26%20Chosen.%20My%20business%20is%3A%20" target="_blank" rel="noopener">Talk to us on WhatsApp</a></div>
     <div class="tier"><h3>Your part</h3><div class="pr">15 <small>minutes</small></div><ul><li>A 15-minute start call on WhatsApp</li><li>Add us as a manager on your Google profile</li><li>Send our review request to 10 of your customers</li><li>Approve changes before anything goes live</li></ul><a class="btn" href="https://wa.me/27738138102?text=Hi%20NOKA%2C%20I%20have%20a%20question.%20My%20business%20is%3A%20" target="_blank" rel="noopener">Ask a question</a></div>
   </div>
   <p class="fine mono">WhatsApp enquiry ads are an optional add-on later; ad money is paid by you straight to Meta, separate from our fee.</p>
@@ -470,7 +480,7 @@ footer h3{font:500 13px "JetBrains Mono",monospace;color:var(--ink);margin-botto
   <div><a class="btn solid" href="#top">Scan my business</a></div>
 </div></section>
 <footer><div class="wrap">
-  <div><a class="logo" href="#top"><img src="noka-mark.png" alt="" width="34" height="34">NOKA <span>Acquire</span></a><p style="margin-top:12px">AI agents that bring South African businesses more customers. Kariega, Eastern Cape.</p></div>
+  <div><a class="logo" href="#top"><img src="noka-mark.png" alt="" width="34" height="34">NOKA <span>Acquire</span></a><p style="margin-top:12px">More calls and WhatsApps for South African businesses. Eastern Cape and Limpopo.</p></div>
   <div><h3>Talk to us</h3><p>WhatsApp <a href="https://wa.me/27738138102">073 813 8102</a></p><p>klaaslithetha@gmail.com</p></div>
   <div><h3>Privacy</h3><p>We process personal information in line with POPIA.</p><p style="margin-top:8px">© 2026 NOKA Acquire</p></div>
 </div></footer>
@@ -489,7 +499,7 @@ const globe=(cv,o)=>{const cx=cv.getContext('2d');let W=0,H=0,pts=[],flames=[],v
   const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);make(W<600?2600:5200)};
   const draw=t=>{const dt=Math.min(50,t-last||16);last=t;spin+=(spinT-spin)*(S?.05:.02);a+=dt*(0.00011+(o.hero?boost:0)*0.0012)*spin;if(o.hero)boost*=.985;
     if(!S){tx+=((.3+pointer.y*.5)-tx)*.03;ty+=(pointer.x*.6-ty)*.03}
-    cx.clearRect(0,0,W,H);const Rr=Math.min(W*o.rw,H*o.rh),ox=W*(W<980?.5:(o.x||.5)),oy=H*o.y,F=3.4;
+    cx.clearRect(0,0,W,H);const Rr=Math.min(W*o.rw,H*o.rh),ox=o.hero&&W>980?W/2+Math.min(W*.9,1240)*.27:W*.5,oy=H*o.y,F=3.4;
     // aurora from underneath
     cx.globalCompositeOperation='lighter';
     for(const f of flames){const sway=Math.sin(t*.0006*f.s+f.p),fx=ox+(f.x+sway*.12)*Rr,fh=Rr*f.h*(1+.18*Math.sin(t*.0009*f.s+f.p*2)),fw=Rr*f.w,base=oy+Rr*1.45;
